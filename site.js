@@ -107,10 +107,14 @@ document.querySelectorAll('.glow').forEach(function(el){
     // keep the neurons to the right of the text if there's room; otherwise spread them out, faint
     var lede = document.querySelector('.hero .lede');
     var textRight = lede ? lede.getBoundingClientRect().right - c.getBoundingClientRect().left : W * .5;
-    var wide = W >= 820 && W - textRight > 360;
+    // the right edge of the page's content column, so the neurons line up with the nav above
+    var col = c.parentNode.querySelector('.wrap');
+    var colRight = col ? col.getBoundingClientRect().right - c.getBoundingClientRect().left - 24 : W - 20;
+    var wide = W >= 820 && colRight - textRight > 340;
     dim = wide ? 1 : .38;                     // fainter on phones so the text stays easy to read
-    var x0 = wide ? textRight + 40 : 10, x1 = W - 20, y0 = H * .1, y1 = H * .9;
-    var target = wide ? 8 : 6, minD = wide ? 105 : 95, scale = wide ? 1 : .75;
+    var x0 = wide ? textRight + 70 : 10, x1 = wide ? Math.min(W - 40, colRight) : W - 20, y0 = H * .12, y1 = H * .88;
+    var area = (x1 - x0) * (y1 - y0);         // more room means more neurons
+    var target = wide ? Math.max(5, Math.min(9, Math.round(area / 30000))) : 6, minD = wide ? 110 : 95, scale = wide ? 1 : .75;
     neurons = []; axons = []; spikes = []; sparks = [];
     for (var tries = 0; tries < 400 && neurons.length < target; tries++) {
       var px = rand(x0, x1), py = rand(y0, y1), ok = true;
