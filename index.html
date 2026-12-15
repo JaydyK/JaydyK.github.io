@@ -66,12 +66,9 @@
   .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
   .card .big{font-family:"Instrument Serif",serif;font-size:30px;line-height:1.1;margin:6px 0}
 
-  .book{display:grid;grid-template-columns:150px 1fr;gap:28px;align-items:center}
-  .cover{aspect-ratio:2/3;border-radius:4px 10px 10px 4px;background:linear-gradient(135deg,#14203d,#2a3f78);color:#F3EEE4;padding:16px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:8px 10px 0 var(--line)}
-  .cover b{font-family:"Instrument Serif",serif;font-weight:400;font-size:22px;line-height:1.05}
-  .cover small{font-size:10px;letter-spacing:.08em;text-transform:uppercase;opacity:.75}
-  .cover i{display:block;width:28px;height:3px;background:var(--coral)}
-  @media (max-width:520px){ .book{grid-template-columns:110px 1fr;gap:18px} .cover b{font-size:17px} }
+  .book{display:grid;grid-template-columns:170px 1fr;gap:28px;align-items:center}
+  .cover{display:block;width:100%;height:auto;border-radius:3px 8px 8px 3px;box-shadow:8px 10px 0 var(--line);border:1px solid var(--line)}
+  @media (max-width:520px){ .book{grid-template-columns:110px 1fr;gap:18px} }
 
   footer{padding:48px 0 64px;border-top:1px solid var(--line)}
   footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
@@ -118,8 +115,8 @@
       <a class="chip" href="https://www.linkedin.com/in/jaydy-kim-a62543449">LinkedIn</a>
       <a class="chip" href="https://github.com/JaydyK">GitHub</a>
       <a class="chip" href="https://github.com/JaydyK/re-liu-2025-oasis">OASIS replication</a>
-      <a class="chip" href="https://cadencestudentinitiative.org">Cadence</a>
       <a class="chip" href="https://www.instagram.com/daily.neuroscience/">@daily.neuroscience</a>
+      <a class="chip" href="https://www.instagram.com/kim.jaydy/">@kim.jaydy</a>
     </div>
   </div>
 </header>
@@ -174,10 +171,19 @@
       <div class="when mono">2026 –</div>
       <div>
         <span class="tag ongoing">Ongoing</span>
-        <h3>Cadence Student Initiative</h3>
-        <div class="org">Co-founder · student-run nonprofit</div>
-        <p>A five-lesson Academic Wellbeing Program for Years 8–12, with slide decks and teacher scripts reviewed by psychologists and teachers with PhDs. Schools sign up to run it, and students can join as ambassadors.</p>
-        <div class="links"><a href="https://cadencestudentinitiative.org">cadencestudentinitiative.org</a></div>
+        <h3>Inkful</h3>
+        <div class="org">Founder · student research nonprofit</div>
+        <p>An AI research assistant that helps high-school students write a research paper of their own. It explains how papers work, takes apart an example paper, guides students through writing theirs and then reviews it with reviewer-style feedback. It never writes the paper for them.</p>
+      </div>
+    </div>
+
+    <div class="item reveal">
+      <div class="when mono">2026 –</div>
+      <div>
+        <span class="tag ongoing">In the works</span>
+        <h3>Axonly</h3>
+        <div class="org">Founder · neuroscience-based study app</div>
+        <p>An AI study app that tests how each student's brain learns best, then shapes their study plan around it using findings from learning and memory research.</p>
       </div>
     </div>
 
@@ -243,7 +249,7 @@
     <div class="item reveal">
       <div class="when mono">2026</div>
       <div>
-        <span class="tag ongoing">Under review</span>
+        <span class="tag ongoing">Submitted</span>
         <h3>[Re] Sex differences in SES, cognition, brain volume and dementia</h3>
         <div class="org">Computational replication of Liu et al. (2025) · ReScience C</div>
         <p>An independent replication, in open-source Python, of a SAS study on how socioeconomic status, education, cognition and brain volume relate to dementia in men and women. All of Table 1 and all 16 estimates in Table 2 reproduced, the latter to two decimal places. Matching the original needed two analysis choices it never stated, which the paper documents.</p>
@@ -256,14 +262,24 @@
     </div>
 
     <div class="item reveal">
+      <div class="when mono">2026 –</div>
+      <div>
+        <span class="tag ongoing">In progress</span>
+        <h3>Grip-strength consistency and cognition in older adults</h3>
+        <div class="org">Original analysis · NHANES public data</div>
+        <p>Whether how steady a person's grip strength is, not just how strong, tracks with cognitive performance in later life.</p>
+      </div>
+    </div>
+
+    <div class="item reveal">
       <div class="when mono">Book</div>
       <div>
-        <span class="tag finished">Published · 2nd edition</span>
+        <span class="tag ongoing">2nd edition out 18 Dec 2026</span>
         <div class="book" style="margin-top:6px">
-          <div class="cover"><small>Jaydy Linoo Kim</small><div><i></i><b style="display:block;margin-top:10px">The Nature of Our Minds</b></div><small>An Introduction to Psychology</small></div>
+          <img class="cover" src="book-cover.webp" alt="Cover of The Nature of Our Minds, second edition, by Jaydy Kim" width="300" height="466" loading="lazy">
           <div>
             <h3>The Nature of Our Minds: An Introduction to Psychology</h3>
-            <p style="margin-top:8px">A beginner's guide to psychology, written and published while in high school, now in its second edition.</p>
+            <p style="margin-top:8px">A beginner's guide to how we think, feel, behave and connect, from the workings of the brain to emotion, memory, personality and mental health. Written and published in high school; the second edition comes out on 18 December 2026.</p>
           </div>
         </div>
       </div>
