@@ -4,9 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jaydy Kim</title>
-<meta name="description" content="Jaydy Kim, a high-school student interested in biomedical engineering and neuroscience, in Brisbane, Australia.">
+<meta name="description" content="Jaydy Kim, a high-school student in Brisbane working toward biomedical engineering, with neuroscience at the centre.">
 <meta property="og:title" content="Jaydy Kim">
-<meta property="og:description" content="Jaydy Kim, a high-school student interested in biomedical engineering and neuroscience, in Brisbane, Australia.">
+<meta property="og:description" content="High-school student in Brisbane working toward biomedical engineering, with neuroscience at the centre.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jaydyk.github.io/">
+<meta property="og:image" content="https://jaydyk.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -16,18 +22,21 @@
 
 <nav>
   <div class="wrap">
-    <a href="index.html" class="name" style="text-decoration:none">Jaydy Kim</a>
-    <ul><li><a href="projects.html">Projects</a></li><li><a href="competitions.html">Competitions</a></li><li><a href="papers.html">Papers</a></li><li><a href="certificates.html">Certificates</a></li><li><a href="extras.html">Extras</a></li></ul>
+    <a href="index.html" class="name">Jaydy Kim</a>
+    <button class="menu-btn" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <ul><li><a href="projects.html">Projects</a></li><li><a href="papers.html">Research &amp; Writing</a></li><li><a href="awards.html">Awards</a></li><li><a href="certificates.html">Courses</a></li><li><a href="#contact">Contact</a></li></ul>
   </div>
+  <div class="progress"></div>
 </nav>
 
-<header>
+<header class="hero">
   <canvas id="net" aria-hidden="true"></canvas>
   <div class="wrap">
-    <p class="mono">Brisbane, Australia</p>
-    <h1 style="margin-top:14px">Jaydy<br><em>Kim</em></h1>
-    <p class="lede">I'm a high-school student interested in biomedical engineering, especially neuroscience. <span>I do projects, research, competitions and a few other things on the side.</span></p>
-    <div class="chips">
+    <p class="mono rise" style="--i:0">Brisbane, Australia</p>
+    <h1 class="rise" style="margin-top:14px;--i:1">Jaydy<br><em>Kim</em></h1>
+    <p class="lede rise" style="--i:2">High-school student working toward biomedical engineering, with neuroscience at the centre. <span>I do research in a university neuroimmunology lab, build health tech, and write about the brain.</span></p>
+    <div class="chips rise" style="--i:3">
+      <a class="chip primary" href="mailto:jaydy.lkim@gmail.com">Email me</a>
       <a class="chip" href="https://www.linkedin.com/in/jaydy-kim-a62543449">LinkedIn</a>
       <a class="chip" href="https://github.com/JaydyK">GitHub</a>
       <a class="chip" href="https://www.instagram.com/daily.neuroscience/">@daily.neuroscience</a>
@@ -37,17 +46,79 @@
 </header>
 
 <main>
-<section id="explore">
+
+<section id="glance" aria-label="At a glance">
   <div class="wrap">
-    <div class="tiles">
-      <a class="tile reveal" href="projects.html"><span class="mono">01</span><div class="big">Projects</div><p>Research, apps and things I'm building.</p><span class="go">View →</span></a>
-      <a class="tile reveal" href="competitions.html"><span class="mono">02</span><div class="big">Competitions</div><p>Where I've competed.</p><span class="go">View →</span></a>
-      <a class="tile reveal" href="papers.html"><span class="mono">03</span><div class="big">Papers</div><p>Research papers and my book.</p><span class="go">View →</span></a>
-      <a class="tile reveal" href="certificates.html"><span class="mono">04</span><div class="big">Certificates</div><p>Courses I've completed.</p><span class="go">View →</span></a>
-      <a class="tile reveal" href="extras.html"><span class="mono">05</span><div class="big">Extras</div><p>Piano, taekwondo and other things.</p><span class="go">View →</span></a>
+    <div class="stats">
+      <div class="stat reveal"><div class="num" data-count="1">1</div><div class="label">Psychology book published, 2nd edition Dec 2026</div></div>
+      <div class="stat reveal"><div class="num" data-count="4">4</div><div class="label">Research projects, in the lab and with public data</div></div>
+      <div class="stat reveal"><div class="num" data-count="2">2</div><div class="label">Ventures founded: Inkful and Axonly</div></div>
+      <div class="stat reveal"><div class="num" data-count="9">9</div><div class="label">Online courses completed, from Yale, Penn and others</div></div>
     </div>
   </div>
 </section>
+
+<!-- About / "why neuroscience" story goes here once it's written -->
+
+<section id="featured">
+  <div class="wrap">
+    <div class="sec-head"><h2>Selected work</h2><span class="mono">Highlights</span></div>
+    <div class="bento">
+      <a class="card glow feature reveal" href="papers.html#book">
+        <span class="tag note">Book · 2nd edition</span>
+        <div class="cover-wrap"><img class="cover" src="book-cover.webp" alt="Cover of The Nature of Our Minds, second edition, by Jaydy Kim" width="600" height="931" loading="lazy"></div>
+        <div class="big">The Nature of Our Minds</div>
+        <p>An introduction to psychology, from how the brain works to emotion, memory and mental health. Written and published in high school.</p>
+        <span class="go">Read more →</span>
+      </a>
+      <a class="card glow reveal" href="projects.html#experience">
+        <span class="tag ongoing">Ongoing</span>
+        <div class="big">Neuroimmunology lab</div>
+        <p>Research intern at The University of Queensland, working on how the immune system and the nervous system interact.</p>
+        <span class="go">Experience →</span>
+      </a>
+      <a class="card glow reveal" href="papers.html">
+        <span class="tag ongoing">Submitted</span>
+        <div class="big">Replicating a dementia study</div>
+        <p>Reproduced every estimate of Liu et al. (2025) in open-source Python, using OASIS-2 brain-scan data. Submitted to ReScience C.</p>
+        <span class="go">Research →</span>
+      </a>
+      <a class="card glow reveal" href="projects.html#projects">
+        <span class="tag ongoing">Ongoing</span>
+        <div class="big">Webcam hand rehab</div>
+        <p>Tracks hand-joint angles through an ordinary webcam and guides rehab exercises. Built with a physiotherapist.</p>
+        <span class="go">Projects →</span>
+      </a>
+      <a class="card glow reveal" href="awards.html">
+        <span class="tag finished">2026</span>
+        <div class="big">Brain Bee &amp; Scholar's Cup</div>
+        <p>Australian Brain Bee Challenge state finalist. 5th place team at the World Scholar's Cup Global Round.</p>
+        <span class="go">Awards →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="explore">
+  <div class="wrap">
+    <div class="sec-head"><h2>Explore</h2></div>
+    <div class="tiles">
+      <a class="tile glow reveal" href="projects.html"><span class="mono count">08</span><div class="big">Projects</div><p>Lab work, apps and ventures.</p><span class="go">View →</span></a>
+      <a class="tile glow reveal" href="papers.html"><span class="mono count">03</span><div class="big">Research &amp; Writing</div><p>Papers and my book.</p><span class="go">View →</span></a>
+      <a class="tile glow reveal" href="awards.html"><span class="mono count">05</span><div class="big">Awards</div><p>Competitions, piano and taekwondo.</p><span class="go">View →</span></a>
+      <a class="tile glow reveal" href="certificates.html"><span class="mono count">09</span><div class="big">Courses</div><p>Online courses I've completed.</p><span class="go">View →</span></a>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <p class="mono reveal">Contact</p>
+    <h2 class="reveal" style="margin-top:12px">Say hello.</h2>
+    <a class="email reveal" href="mailto:jaydy.lkim@gmail.com">jaydy.lkim@gmail.com</a>
+  </div>
+</section>
+
 </main>
 
 <footer>

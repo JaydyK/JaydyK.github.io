@@ -1,99 +1,240 @@
-// Reveal on scroll
+var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// ---------- Mobile menu + scroll progress line ----------
 (function(){
-  var els=document.querySelectorAll('.reveal');
-  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return;}
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.12});
-  els.forEach(function(e){io.observe(e)});
+  var nav = document.querySelector('nav');
+  if (!nav) return;
+  var btn = nav.querySelector('.menu-btn');
+  if (btn) {
+    btn.addEventListener('click', function(){
+      var open = nav.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open);
+    });
+    nav.querySelectorAll('ul a').forEach(function(a){
+      a.addEventListener('click', function(){ nav.classList.remove('open'); btn.setAttribute('aria-expanded', false); });
+    });
+  }
+  var bar = nav.querySelector('.progress');
+  if (bar) {
+    var update = function(){
+      var max = document.documentElement.scrollHeight - innerHeight;
+      bar.style.setProperty('--p', max > 0 ? Math.min(1, scrollY / max) : 0);
+    };
+    addEventListener('scroll', update, { passive: true });
+    addEventListener('resize', update);
+    update();
+  }
 })();
 
-// Neural network behind the name: signals travel layer to layer and light up the nodes
+// ---------- Reveal on scroll; items in the same group appear one after another ----------
 (function(){
-  var c=document.getElementById('net');if(!c)return;
-  var x=c.getContext('2d'),dpr=Math.min(window.devicePixelRatio||1,2),W=0,H=0,layers=[],edges=[],pulses=[];
-  var t=0,last=0,spawn=0,running=false,visible=true,ink='#151311',accent='#2F5BE0';
-  var still=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  c.style.opacity=1;
+  var els = document.querySelectorAll('.reveal');
+  els.forEach(function(e){
+    var sibs = Array.prototype.filter.call(e.parentNode.children, function(s){ return s.classList.contains('reveal'); });
+    e.style.setProperty('--d', Math.min(sibs.indexOf(e), 6) * 80 + 'ms');
+  });
+  if (!('IntersectionObserver' in window)) { els.forEach(function(e){ e.classList.add('in'); }); return; }
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: .12 });
+  els.forEach(function(e){ io.observe(e); });
+})();
+
+// ---------- Cards: a soft glow follows the cursor ----------
+document.querySelectorAll('.glow').forEach(function(el){
+  el.addEventListener('pointermove', function(ev){
+    var r = el.getBoundingClientRect();
+    el.style.setProperty('--mx', (ev.clientX - r.left) + 'px');
+    el.style.setProperty('--my', (ev.clientY - r.top) + 'px');
+  });
+});
+
+// ---------- Numbers count up when they scroll into view ----------
+(function(){
+  var nums = document.querySelectorAll('[data-count]');
+  if (!nums.length) return;
+  function run(el){
+    var end = +el.dataset.count, t0 = null;
+    if (still) { el.textContent = end; return; }
+    function tick(ts){
+      if (!t0) t0 = ts;
+      var k = Math.min(1, (ts - t0) / 1200), eased = 1 - Math.pow(1 - k, 3);
+      el.textContent = Math.round(end * eased);
+      if (k < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+  if (!('IntersectionObserver' in window)) { nums.forEach(run); return; }
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){ if (e.isIntersecting) { run(e.target); io.unobserve(e.target); } });
+  }, { threshold: .6 });
+  nums.forEach(function(n){ n.textContent = '0'; io.observe(n); });
+})();
+
+// ---------- Neurons behind the name ----------
+// Each neuron has a cell body (soma) and branching dendrites. Axons curve from one
+// neuron to its neighbours. A spike travels down an axon, the next neuron lights up,
+// and sometimes passes the signal on. Moving the mouse near a neuron makes it fire.
+(function(){
+  var c = document.getElementById('net'); if (!c) return;
+  var x = c.getContext('2d'), dpr = Math.min(window.devicePixelRatio || 1, 2);
+  var W = 0, H = 0, neurons = [], axons = [], spikes = [], sparks = [];
+  var t = 0, last = 0, spawn = 0, running = false, visible = true;
+  var ink = '#151311', accent = '#2F5BE0', dim = 1;
 
   function colours(){
-    ink=getComputedStyle(document.body).color;
-    accent=getComputedStyle(document.documentElement).getPropertyValue('--coral').trim()||accent;
+    ink = getComputedStyle(document.body).color;
+    accent = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || accent;
   }
-  function build(){
-    W=c.clientWidth;H=c.clientHeight;
-    c.width=Math.round(W*dpr);c.height=Math.round(H*dpr);x.setTransform(dpr,0,0,dpr,0,0);
-    var wide=W>=820,counts=wide?[4,7,8,7,4]:(W>=520?[3,5,6,5,3]:[3,4,5,4,3]);
-    var x0=wide?W*0.54:28,x1=W-(wide?40:28),top=H*0.14,bot=H*0.86;
-    layers=[];edges=[];pulses=[];
-    counts.forEach(function(n,li){
-      var lx=x0+(x1-x0)*li/(counts.length-1),col=[];
-      for(var i=0;i<n;i++){
-        var by=top+(bot-top)*(n===1?.5:i/(n-1));
-        col.push({bx:lx,by:by,x:lx,y:by,ph:Math.random()*6.283,sp:.25+Math.random()*.35,amp:2+Math.random()*4,glow:0,r:2.6+Math.random()*1.6,out:[]});
-      }
-      layers.push(col);
-    });
-    for(var l=0;l<layers.length-1;l++)for(var a=0;a<layers[l].length;a++)for(var b=0;b<layers[l+1].length;b++){
-      var e={a:layers[l][a],b:layers[l+1][b]};edges.push(e);layers[l][a].out.push(e);
-    }
-  }
-  function fire(n,limit){
-    n.glow=1;
-    if(!n.out.length||pulses.length>70)return;
-    var k=1+Math.floor(Math.random()*limit),pool=n.out.slice();
-    while(k-->0&&pool.length){
-      var e=pool.splice(Math.floor(Math.random()*pool.length),1)[0];
-      pulses.push({e:e,p:0,v:.5+Math.random()*.35});
-    }
-  }
-  function step(dt){
-    t+=dt;spawn-=dt;
-    if(spawn<=0){fire(layers[0][Math.floor(Math.random()*layers[0].length)],3);spawn=.55+Math.random()*.7;}
-    layers.forEach(function(col){col.forEach(function(n){
-      n.x=n.bx+Math.sin(t*n.sp+n.ph)*n.amp;n.y=n.by+Math.cos(t*n.sp*.8+n.ph)*n.amp;
-      n.glow=Math.max(0,n.glow-dt*1.1);
-    });});
-    for(var i=pulses.length-1;i>=0;i--){
-      var p=pulses[i];p.p+=p.v*dt;
-      if(p.p>=1){var nb=p.e.b;pulses.splice(i,1);if(Math.random()<.85)fire(nb,2);else nb.glow=1;}
-    }
-  }
-  function draw(){
-    x.clearRect(0,0,W,H);
-    var dim=W<820?.5:1;
-    x.lineCap='round';x.lineWidth=.7;x.strokeStyle=ink;x.globalAlpha=.11*dim;
-    x.beginPath();
-    edges.forEach(function(e){x.moveTo(e.a.x,e.a.y);x.lineTo(e.b.x,e.b.y);});
-    x.stroke();
-    x.strokeStyle=accent;x.lineWidth=1.8;x.globalAlpha=.85*dim;
-    pulses.forEach(function(p){
-      var ax=p.e.a.x,ay=p.e.a.y,dx=p.e.b.x-ax,dy=p.e.b.y-ay,h=Math.min(1,p.p),t0=Math.max(0,h-.16);
-      x.beginPath();x.moveTo(ax+dx*t0,ay+dy*t0);x.lineTo(ax+dx*h,ay+dy*h);x.stroke();
-    });
-    layers.forEach(function(col){col.forEach(function(n){
-      if(n.glow>0){x.globalAlpha=n.glow*.22*dim;x.fillStyle=accent;x.beginPath();x.arc(n.x,n.y,n.r+4+n.glow*8,0,6.283);x.fill();}
-      x.globalAlpha=(.4+n.glow*.5)*dim;x.fillStyle=n.glow>.05?accent:ink;
-      x.beginPath();x.arc(n.x,n.y,n.r+n.glow*1.2,0,6.283);x.fill();
-    });});
-    x.globalAlpha=1;
-  }
-  function paintStill(){
-    layers.forEach(function(col){col.forEach(function(n){if(Math.random()<.18)n.glow=.8;});});
-    draw();
-  }
-  function frame(ts){
-    if(!running)return;
-    var dt=Math.min(.05,(ts-last)/1000||0);last=ts;
-    step(dt);draw();requestAnimationFrame(frame);
-  }
-  function start(){if(still||running||!visible||document.hidden)return;running=true;last=performance.now();requestAnimationFrame(frame);}
-  function stop(){running=false;}
+  function rand(a, b){ return a + Math.random() * (b - a); }
 
-  colours();build();
-  if(still)paintStill();else start();
-  window.addEventListener('resize',function(){build();if(still)paintStill();});
-  document.addEventListener('visibilitychange',function(){if(document.hidden)stop();else start();});
-  if('IntersectionObserver' in window)new IntersectionObserver(function(es){visible=es[0].isIntersecting;if(visible)start();else stop();}).observe(c);
-  var mq=window.matchMedia('(prefers-color-scheme: dark)');
-  var onScheme=function(){colours();if(still)draw();};
-  if(mq.addEventListener)mq.addEventListener('change',onScheme);else if(mq.addListener)mq.addListener(onScheme);
+  // Grow a dendrite: each branch is a list of points from the soma outwards
+  function grow(paths, path, ang, len, depth){
+    var p = path[path.length - 1], pts = path.slice(), a = ang;
+    for (var s = 0; s < 3; s++) {   // a few short wiggly steps per branch
+      a += rand(-.25, .25);
+      pts.push({ x: p.x + Math.cos(a) * len / 3, y: p.y + Math.sin(a) * len / 3 });
+      p = pts[pts.length - 1];
+    }
+    if (depth === 0 || Math.random() < .15) { paths.push(pts); return; }
+    var n = Math.random() < .7 ? 2 : 1;
+    for (var i = 0; i < n; i++) grow(paths, pts, a + (n === 1 ? rand(-.3, .3) : (i ? 1 : -1) * rand(.35, .7)), len * rand(.6, .8), depth - 1);
+  }
+
+  function build(){
+    W = c.clientWidth; H = c.clientHeight;
+    c.width = Math.round(W * dpr); c.height = Math.round(H * dpr); x.setTransform(dpr, 0, 0, dpr, 0, 0);
+    // keep the neurons to the right of the text if there's room; otherwise spread them out, faint
+    var lede = document.querySelector('.hero .lede');
+    var textRight = lede ? lede.getBoundingClientRect().right - c.getBoundingClientRect().left : W * .5;
+    var wide = W >= 820 && W - textRight > 360;
+    dim = wide ? 1 : .38;                     // fainter on phones so the text stays easy to read
+    var x0 = wide ? textRight + 40 : 10, x1 = W - 20, y0 = H * .1, y1 = H * .9;
+    var target = wide ? 8 : 6, minD = wide ? 105 : 95, scale = wide ? 1 : .75;
+    neurons = []; axons = []; spikes = []; sparks = [];
+    for (var tries = 0; tries < 400 && neurons.length < target; tries++) {
+      var px = rand(x0, x1), py = rand(y0, y1), ok = true;
+      for (var j = 0; j < neurons.length; j++) if (Math.hypot(neurons[j].bx - px, neurons[j].by - py) < minD) { ok = false; break; }
+      if (!ok) continue;
+      var paths = [], k = 3 + Math.floor(Math.random() * 3), off = rand(0, 6.283);
+      for (var b = 0; b < k; b++) grow(paths, [{ x: 0, y: 0 }], off + b * 6.283 / k + rand(-.3, .3), rand(30, 46) * scale, 2);
+      neurons.push({ bx: px, by: py, x: px, y: py, ph: rand(0, 6.283), sp: rand(.2, .45), amp: rand(2, 5),
+        r: rand(3.5, 5.5) * scale, glow: 0, cool: 0, paths: paths, out: [] });
+    }
+    // connect each neuron to its 2 nearest neighbours
+    neurons.forEach(function(n, i){
+      var near = neurons.map(function(m, j){ return { j: j, d: Math.hypot(m.bx - n.bx, m.by - n.by) }; })
+        .filter(function(o){ return o.j !== i; }).sort(function(a, b){ return a.d - b.d; }).slice(0, 2);
+      near.forEach(function(o){
+        var a = { a: n, b: neurons[o.j], bend: rand(-.35, .35), len: o.d };
+        axons.push(a); n.out.push(a);
+      });
+    });
+  }
+
+  // point along the curved axon (quadratic curve), k from 0 to 1
+  function along(a, k){
+    var mx = (a.a.x + a.b.x) / 2 - (a.b.y - a.a.y) * a.bend, my = (a.a.y + a.b.y) / 2 + (a.b.x - a.a.x) * a.bend;
+    var u = 1 - k;
+    return { x: u * u * a.a.x + 2 * u * k * mx + k * k * a.b.x, y: u * u * a.a.y + 2 * u * k * my + k * k * a.b.y, mx: mx, my: my };
+  }
+
+  function fire(n, chance){
+    if (n.cool > 0) return;          // refractory period, like a real neuron
+    n.glow = 1; n.cool = .6;
+    // a little signal runs in along one dendrite too
+    sparks.push({ n: n, path: n.paths[Math.floor(Math.random() * n.paths.length)], p: 1 });
+    n.out.forEach(function(a){
+      if (Math.random() < chance && spikes.length < 30) spikes.push({ a: a, p: 0, v: 130 / a.len });
+    });
+  }
+
+  function step(dt){
+    t += dt; spawn -= dt;
+    if (spawn <= 0) { fire(neurons[Math.floor(Math.random() * neurons.length)], .9); spawn = rand(.9, 1.8); }
+    neurons.forEach(function(n){
+      n.x = n.bx + Math.sin(t * n.sp + n.ph) * n.amp;
+      n.y = n.by + Math.cos(t * n.sp * .8 + n.ph) * n.amp;
+      n.glow = Math.max(0, n.glow - dt * 1.2);
+      n.cool = Math.max(0, n.cool - dt);
+    });
+    for (var i = spikes.length - 1; i >= 0; i--) {
+      var s = spikes[i]; s.p += s.v * dt;
+      if (s.p >= 1) { spikes.splice(i, 1); fire(s.a.b, .55); }
+    }
+    for (var k = sparks.length - 1; k >= 0; k--) { sparks[k].p -= dt * 1.6; if (sparks[k].p <= 0) sparks.splice(k, 1); }
+  }
+
+  function strokePath(n, pts, upto){
+    x.moveTo(n.x + pts[0].x, n.y + pts[0].y);
+    for (var i = 1; i < pts.length && i <= upto; i++) x.lineTo(n.x + pts[i].x, n.y + pts[i].y);
+  }
+
+  function draw(){
+    x.clearRect(0, 0, W, H);
+    x.lineCap = 'round'; x.lineJoin = 'round';
+    // dendrites
+    x.strokeStyle = ink; x.lineWidth = .8; x.globalAlpha = .2 * dim;
+    x.beginPath();
+    neurons.forEach(function(n){ n.paths.forEach(function(p){ strokePath(n, p, p.length); }); });
+    x.stroke();
+    // axons
+    x.lineWidth = .9; x.globalAlpha = .16 * dim; x.setLineDash([2, 4]);
+    x.beginPath();
+    axons.forEach(function(a){ var m = along(a, .5); x.moveTo(a.a.x, a.a.y); x.quadraticCurveTo(m.mx, m.my, a.b.x, a.b.y); });
+    x.stroke(); x.setLineDash([]);
+    // signals running in along dendrites
+    x.strokeStyle = accent; x.lineWidth = 1.6;
+    sparks.forEach(function(s){
+      x.globalAlpha = s.p * .8 * dim; x.beginPath();
+      strokePath(s.n, s.path, Math.ceil(s.p * (s.path.length - 1))); x.stroke();
+    });
+    // spikes travelling along axons, with a short fading tail
+    spikes.forEach(function(s){
+      for (var k = 0; k < 6; k++) {
+        var q = s.p - k * .025; if (q < 0) break;
+        var pt = along(s.a, q);
+        x.globalAlpha = (1 - k / 6) * .9 * dim; x.fillStyle = accent;
+        x.beginPath(); x.arc(pt.x, pt.y, 2.4 - k * .3, 0, 6.283); x.fill();
+      }
+    });
+    // cell bodies
+    neurons.forEach(function(n){
+      if (n.glow > 0) {
+        x.globalAlpha = n.glow * .25 * dim; x.fillStyle = accent;
+        x.beginPath(); x.arc(n.x, n.y, n.r + 6 + n.glow * 12, 0, 6.283); x.fill();
+      }
+      x.globalAlpha = (.45 + n.glow * .5) * dim; x.fillStyle = n.glow > .05 ? accent : ink;
+      x.beginPath(); x.arc(n.x, n.y, n.r + n.glow * 1.5, 0, 6.283); x.fill();
+    });
+    x.globalAlpha = 1;
+  }
+
+  function paintStill(){ neurons.forEach(function(n){ if (Math.random() < .3) n.glow = .8; }); draw(); }
+  function frame(ts){
+    if (!running) return;
+    var dt = Math.min(.05, (ts - last) / 1000 || 0); last = ts;
+    step(dt); draw(); requestAnimationFrame(frame);
+  }
+  function start(){ if (still || running || !visible || document.hidden) return; running = true; last = performance.now(); requestAnimationFrame(frame); }
+  function stop(){ running = false; }
+
+  colours(); build();
+  if (still) paintStill(); else start();
+
+  // move the mouse near a neuron to make it fire
+  var header = c.parentNode;
+  header.addEventListener('pointermove', function(ev){
+    if (still) return;
+    var r = c.getBoundingClientRect(), mx = ev.clientX - r.left, my = ev.clientY - r.top;
+    neurons.forEach(function(n){ if (Math.hypot(n.x - mx, n.y - my) < 28) fire(n, .9); });
+  });
+
+  var rw = W;
+  addEventListener('resize', function(){ if (Math.abs(c.clientWidth - rw) < 2) return; rw = c.clientWidth; build(); if (still) paintStill(); });
+  document.addEventListener('visibilitychange', function(){ if (document.hidden) stop(); else start(); });
+  if ('IntersectionObserver' in window) new IntersectionObserver(function(es){ visible = es[0].isIntersecting; if (visible) start(); else stop(); }).observe(c);
+  var mq = matchMedia('(prefers-color-scheme: dark)');
+  var onScheme = function(){ colours(); if (still) draw(); };
+  if (mq.addEventListener) mq.addEventListener('change', onScheme); else if (mq.addListener) mq.addListener(onScheme);
 })();
