@@ -1,0 +1,32 @@
+/* Brain storm: a live network of neurons on the site's brain */
+:root{--hot:#c2284f}:root[data-theme=dark]{--hot:#ff9db0}
+.storm{position:relative;height:100vh;height:100svh;min-height:700px;display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,24vw)}
+.storm .view{position:relative;min-width:0}
+.storm .view canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+.storm .title{position:absolute;left:var(--edge);right:20px;top:104px;pointer-events:none}
+.storm h1{font-size:clamp(3.7rem,8.4vw,9rem);line-height:.84;letter-spacing:-.055em;font-weight:340;margin-left:-.035em}
+.storm .hint{margin-top:20px;font-size:1.12rem;line-height:1.45;max-width:20rem;min-height:4.4em}
+.storm .err{position:absolute;inset:50% 24px auto}
+.panel{background:var(--surface);border-left:1px solid var(--line);padding:100px clamp(22px,2vw,36px) 32px;display:grid;align-content:center;gap:20px;transition:background-color .4s}
+.lane{display:grid;grid-template-columns:88px minmax(0,1fr);gap:12px;align-items:center;font-size:.95rem;line-height:1.3}
+.lane b{display:block;font-weight:600}.lane span{color:var(--soft)}.lane.hot span{color:var(--hot)}
+.lane div{position:relative;height:62px}.lane canvas{position:absolute;inset:0;width:100%;height:100%}
+.keys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.keys button{min-height:46px;padding:4px 8px;border:1px solid var(--line);border-radius:23px;background:none;color:var(--ink);font:500 .95rem/1.15 "Hanken Grotesk",system-ui,sans-serif;cursor:pointer;transition:transform .1s}
+.keys button:hover{border-color:var(--soft)}.keys button:active{transform:scale(.97)}
+.keys button[aria-pressed=true]{border-color:var(--blue);color:var(--blue);background:color-mix(in srgb,var(--blue) 12%,transparent)}
+.keys #go{background:var(--blue);border-color:var(--blue);color:var(--on-blue);font-weight:600}
+.panel label{display:grid;grid-template-columns:88px minmax(0,1fr) 58px;gap:12px;align-items:center;font-size:.95rem;line-height:1.2}
+.panel output{color:var(--soft);text-align:right}
+.panel input{appearance:none;-webkit-appearance:none;width:100%;height:32px;background:none;cursor:pointer}
+.panel input::-webkit-slider-runnable-track{height:3px;border-radius:3px;background:color-mix(in srgb,var(--soft) 45%,transparent)}
+.panel input::-moz-range-track{height:3px;border-radius:3px;background:color-mix(in srgb,var(--soft) 45%,transparent)}
+.panel input::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-9.5px;border-radius:50%;background:var(--ink)}
+.panel input::-moz-range-thumb{width:22px;height:22px;border:0;border-radius:50%;background:var(--ink)}
+.tries .item{grid-template-columns:minmax(0,1fr)}
+@media (max-width:900px){
+  .storm{grid-template:minmax(0,1fr) auto/minmax(0,1fr)}
+  .storm .title{top:88px}.storm h1{font-size:clamp(3rem,14vw,6rem)}.storm .hint{margin-top:10px;font-size:1rem;max-width:21rem}
+  .panel{border-left:0;border-top:1px solid var(--line);padding:12px var(--edge) 12px;gap:9px}
+  .lane div{height:34px}.keys button{min-height:44px;font-size:.92rem}
+}
