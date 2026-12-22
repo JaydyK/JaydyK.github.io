@@ -16,7 +16,7 @@
 <link rel="preload" href="fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <script>/* theme: the visitor's last choice, otherwise their device's */
 (function(){var t;try{t=localStorage.getItem('theme')}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')})()</script>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -36,6 +36,9 @@
 </article></div></div></section><section class="list" id="projects"><div class="wrap two"><h2>Projects</h2><div><article class="item" id="rehab">
   <div class="meta"><span class="state live">Ongoing</span><span>Since 2026</span></div>
   <div><h3>Webcam hand rehabilitation app</h3><div class="org">Computer vision and biomedical engineering</div><p>Measures the angles of hand joints through an ordinary webcam and guides people through rehab exercises, so range-of-motion tracking doesn't need a clinic. Developed with a physiotherapist and tested with real volunteers.</p></div>
+</article><article class="item" id="glioma">
+  <div class="meta"><span class="state live">Ongoing</span><span>Since 2026</span></div>
+  <div><h3>Glioma MRI classifier</h3><div class="org">AI for brain imaging</div><p>An AI model that looks at slices of brain MRI scans and tells glioma apart from meningioma and pituitary tumours. It uses a public dataset of 233 patients. The data is split by patient, so the model is only ever tested on people it has never seen. The next step is checking whether it is really looking at the tumour when it decides. This is a research project, not a tool for diagnosis.</p></div>
 </article><article class="item" id="scaffolds">
   <div class="meta"><span class="state live">Ongoing</span><span>Since 2026</span></div>
   <div><h3>Enzymatic degradation of 3D-printed scaffolds</h3><div class="org">Independent lab study using PLA and Savinase</div><p>How scaffold design, porosity and enzyme concentration change how fast a 3D-printed PLA scaffold breaks down, and how much acid builds up inside it. It's a question that matters for tissue engineering.</p></div>
@@ -59,7 +62,7 @@
     <p>© 2026 Jaydy Kim. <a href="https://github.com/JaydyK/JaydyK.github.io">Source code</a></p>
   </div>
 </footer>
-<script src="brain-data.js" defer></script>
-<script src="site.js" defer></script>
+<script src="brain-data.js?v=2" defer></script>
+<script src="site.js?v=2" defer></script>
 </body>
 </html>

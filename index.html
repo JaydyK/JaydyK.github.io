@@ -16,7 +16,7 @@
 <link rel="preload" href="fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <script>/* theme: the visitor's last choice, otherwise their device's */
 (function(){var t;try{t=localStorage.getItem('theme')}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')})()</script>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -32,7 +32,7 @@
   <div class="stage">
     <canvas data-brain aria-hidden="true"></canvas>
     <svg class="pin" aria-hidden="true"><polyline/><circle r="5"/></svg>
-    <ul class="regions" aria-label="Projects by brain region"><li><a href="#lab">Whole brain</a></li><li><a href="#rehab">Motor cortex</a></li><li><a href="#dementia">Medial temporal lobe</a></li><li><a href="#book">Broca's area</a></li><li><a href="#inkful">Prefrontal cortex</a></li><li><a href="#axonly">Parietal cortex</a></li><li><a href="#daily">Visual cortex</a></li></ul>
+    <ul class="regions" aria-label="Projects by brain region"><li><a href="#lab">Whole brain</a></li><li><a href="#rehab">Motor cortex</a></li><li><a href="#glioma">Temporal lobe</a></li><li><a href="#dementia">Medial temporal lobe</a></li><li><a href="#book">Broca's area</a></li><li><a href="#inkful">Prefrontal cortex</a></li><li><a href="#axonly">Parietal cortex</a></li><li><a href="#daily">Visual cortex</a></li></ul>
   </div>
 <header class="hero">
   <div class="wrap">
@@ -60,6 +60,14 @@
     <h2>Webcam hand rehab</h2>
     <p class="about">Measures the angles of hand joints through an ordinary webcam and guides people through rehab exercises. Developed with a physiotherapist and tested with real volunteers.</p>
     <div class="links"><a href="projects.html#rehab">About the app</a><p class="state live">Ongoing</p></div>
+  </div></div>
+</section>
+<section class="chapter" id="glioma" data-region="7">
+  <div class="wrap"><div class="body">
+    <p class="where"><b>Temporal lobe</b>One of the most common places for gliomas to grow.</p>
+    <h2>Spotting glioma on MRI</h2>
+    <p class="about">An AI model that looks at brain scans and tells glioma, a type of brain cancer, apart from two other kinds of tumour. It is trained on public MRI data and tested only on patients it has never seen.</p>
+    <div class="links"><a href="projects.html#glioma">About the model</a><p class="state live">Ongoing</p></div>
   </div></div>
 </section>
 <section class="chapter" id="dementia" data-region="2">
@@ -127,7 +135,7 @@
     <p>© 2026 Jaydy Kim. <a href="https://github.com/JaydyK/JaydyK.github.io">Source code</a></p>
   </div>
 </footer>
-<script src="brain-data.js" defer></script>
-<script src="site.js" defer></script>
+<script src="brain-data.js?v=2" defer></script>
+<script src="site.js?v=2" defer></script>
 </body>
 </html>

@@ -29,7 +29,7 @@ for(i=0;i<I.length;i+=3){
 }
 /* centre of each region on the left side, used by the label and the wave */
 var centre=[[0,.1,0]];
-for(var r=1;r<7;r++){
+for(var r=1;r<8;r++){
   var s=[0,0,0],k=0;
   for(i=0;i<NV/2;i++)if((V[i*4+3]&7)===r){s[0]+=P[i*3];s[1]+=P[i*3+1];s[2]+=P[i*3+2];k++}
   var m=[s[0]/k,s[1]/k,s[2]/k],best=9,at=m;
@@ -37,7 +37,7 @@ for(var r=1;r<7;r++){
   centre.push(at);
 }
 var VS='#version 300 es\nprecision highp float;layout(location=0)in vec4 a;layout(location=1)in vec3 n;'+
-'uniform mat3 uR;uniform vec4 uV;uniform float uAspect,uSplit,uG[7];uniform vec4 uW;out vec3 vN,vP;out float vS,vG,vD;flat out float vR;'+
+'uniform mat3 uR;uniform vec4 uV;uniform float uAspect,uSplit,uG[8];uniform vec4 uW;out vec3 vN,vP;out float vS,vG,vD;flat out float vR;'+
 'mat2 rot(float t){float c=cos(t),s=sin(t);return mat2(c,-s,s,c);}'+
 'void main(){vec3 p=a.xyz/20000.;int k=int(a.w);int reg=k&7;vS=float(k>>3)/255.;vR=float(reg);vG=reg>0?uG[reg]:0.;vD=distance(p,uW.xyz);'+
 'float h=gl_VertexID<10242?-1.:1.;vec3 q=p,m=normalize(n);if(uSplit>0.){float c=h*.4;q.x-=c;mat2 M=rot(h*1.5708*uSplit);q.xz=M*q.xz;m.xz=M*m.xz;q.x+=c+h*.62*uSplit;}'+
@@ -60,12 +60,12 @@ buf(gl.ELEMENT_ARRAY_BUFFER,I);gl.enable(gl.DEPTH_TEST);gl.enable(gl.CULL_FACE);
 var fbo=gl.createFramebuffer(),ftex=gl.createTexture(),frb=gl.createRenderbuffer(),FW=0,FH=0;
 
 /* where the camera sits for each chapter: turn, tilt, size, split */
-var VIEW=[[2.2,.2,1.04,0],[1.62,.55,1,0],[0,-.2,.455,1],[1.98,.04,1.01,0],[2.45,.42,1.02,0],[1.02,.6,1,0],[.42,.08,1.02,0]];
+var VIEW=[[2.2,.2,1.04,0],[1.62,.55,1,0],[0,-.2,.455,1],[1.98,.04,1.01,0],[2.45,.42,1.02,0],[1.02,.6,1,0],[.42,.08,1.02,0],[1.66,-.1,1,0]];
 var LAB=[1.3,.12,1,0];
 var tour=document.querySelector('.tour'), secs=tour?[].slice.call(tour.querySelectorAll('.hero,.chapter')):[];
 var regionOf=secs.map(function(x){return +(x.dataset.region||0)});
 var fixed=canvas.dataset.region?+canvas.dataset.region:-1;
-var W=0,H=0,cur=null,vel=[0,0,0,0],drag=[0,0],dv=[0,0],held=null,glow=[0,0,0,0,0,0,0],all=0,hover=0,active=-1,tops=[],wave={t:9,c:[0,0,0]},last=0,seen=true,t0=performance.now();
+var W=0,H=0,cur=null,vel=[0,0,0,0],drag=[0,0],dv=[0,0],held=null,glow=[0,0,0,0,0,0,0,0],all=0,hover=0,active=-1,tops=[],wave={t:9,c:[0,0,0]},last=0,seen=true,t0=performance.now();
 var css={};
 function rgb(h){h=h.trim();return[1,3,5].map(function(k){return parseInt(h.substr(k,2),16)/255})}
 function colours(){var dk=root.dataset.theme==='dark';css.base=dk?[.64,.66,.71]:[.90,.915,.945];css.deep=dk?[.04,.047,.062]:[.27,.30,.37];css.rim=dk?[.40,.45,.58]:[.55,.58,.64];css.blue=dk?rgb('#6f90ff'):rgb('#2f5be0')}
@@ -139,9 +139,9 @@ function frame(now){
   else if(small)place=[0,lerp(H<740?.36:.27,H<740?.44:.33,g.p),unit*lerp(.8,.72,g.p)*(H<740?.84:1)*cur[2]];
   else place=[lerp(.14,.37,g.p),lerp(.2,.05,g.p),unit*lerp(.84,.92,g.p)*cur[2]];
   var on=fixed>=0?fixed:regionOf[g.n];
-  for(k=1;k<7;k++){var goal=k===on?1:k===hover?.5:0;glow[k]+=(goal-glow[k])*(still?1:1-Math.exp(-dt*(goal?4.5:7)))}
+  for(k=1;k<8;k++){var goal=k===on?1:k===hover?.5:0;glow[k]+=(goal-glow[k])*(still?1:1-Math.exp(-dt*(goal?4.5:7)))}
   all+=(((secs[g.n]&&secs[g.n].dataset.region==='0')?1:0)-all)*(still?1:1-Math.exp(-dt*3));
-  wave.t+=dt;if(!still&&wave.t>7&&(on===0)){wave.t=0;wave.c=centre[1+Math.floor(Math.random()*6)]}
+  wave.t+=dt;if(!still&&wave.t>7&&(on===0)){wave.t=0;wave.c=centre[1+Math.floor(Math.random()*7)]}
   gl.viewport(0,0,canvas.width,canvas.height);draw(false);
   if(pin&&on>0&&!small&&names[active])callout(project(centre[on]));
   canvas.classList.add('on');

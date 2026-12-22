@@ -64,8 +64,8 @@ canvas.hit{cursor:pointer}canvas.held{cursor:grabbing}
 .pin.on{opacity:1}
 .pin polyline{fill:none;stroke:var(--blue);stroke-width:1.25}
 .pin circle{fill:#fff;stroke:var(--blue);stroke-width:2.5}
-/* the seven stops, along the bottom */
-.regions{position:absolute;z-index:2;left:var(--edge);right:var(--edge);bottom:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px;list-style:none;visibility:hidden;opacity:0;transition:opacity .4s,visibility .4s}
+/* the eight stops, along the bottom */
+.regions{position:absolute;z-index:2;left:var(--edge);right:var(--edge);bottom:0;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:12px;list-style:none;visibility:hidden;opacity:0;transition:opacity .4s,visibility .4s}
 .regions.on{visibility:visible;opacity:1}
 .regions a{display:block;padding:14px 0 26px;font-size:.92rem;line-height:1.25;color:var(--soft);text-decoration:none;position:relative;transition:color .2s}
 .regions a::before,.regions a::after{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--line)}
