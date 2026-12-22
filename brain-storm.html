@@ -16,7 +16,7 @@
 <link rel="preload" href="fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <script>/* theme: the visitor's last choice, otherwise their device's */
 (function(){var t;try{t=localStorage.getItem('theme')}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')})()</script>
-<link rel="stylesheet" href="style.css?v=3"><link rel="stylesheet" href="storm.css?v=3">
+<link rel="stylesheet" href="style.css?v=4"><link rel="stylesheet" href="storm.css?v=4">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -30,17 +30,17 @@
 
 <section class="storm" aria-label="Simulation">
   <div class="view" id="view"><canvas id="gl" aria-label="A 3D brain with neurons lighting up as they fire"></canvas>
-    <div class="title"><h1>Brain storm</h1><p class="hint" id="hint" aria-live="polite">8,000 neurons, firing live. Drag to turn the brain. Tap it to spark a patch.</p></div>
+    <div class="title"><h1>Brain storm</h1><p class="hint" id="hint" aria-live="polite">8,000 neurons, firing live. Drag to turn the brain, tap it to spark a patch.</p></div>
     <p class="err" id="err" hidden></p></div>
   <div class="panel">
     <div class="lane" id="L"><p><b>Left half</b><span>Calm</span></p><div><canvas aria-hidden="true"></canvas></div></div>
     <div class="lane" id="R"><p><b>Right half</b><span>Calm</span></p><div><canvas aria-hidden="true"></canvas></div></div>
-    <div class="keys"><button type="button" id="go">Start a seizure</button><button type="button" id="calm">Calm it</button><button type="button" id="pause">Pause</button>
-    <button type="button" id="spark" aria-pressed="true">Tap to spark</button><button type="button" id="mute" aria-pressed="false">Tap to silence</button><button type="button" id="cut" aria-pressed="false">Cut the bridge</button></div>
+    <div class="keys"><button type="button" id="go">Seizure</button><button type="button" id="calm">Calm it</button><button type="button" id="pause">Pause</button>
+    <button type="button" id="spark" aria-pressed="true">Spark</button><button type="button" id="mute" aria-pressed="false">Silence</button><button type="button" id="cut" aria-pressed="false">Cut bridge</button></div>
     <label>Brakes<input id="brake" type="range" min="0" max="1.4" step=".05" value="1"><output for="brake">Normal</output></label>
     <label>Long wires<input id="long" type="range" min="0" max=".6" step=".02" value=".06"><output for="long">6%</output></label>
   </div>
-</section><section class="list" id="try"><div class="wrap two"><h2>Things to try</h2><div><div class="tries"><article class="item"><div><h3>Start a seizure</h3><p>This weakens the brakes and makes one patch on the right side overactive. Neurons that are normally held back start firing together, and surges sweep across both halves.</p></div></article><article class="item"><div><h3>Cut the bridge first</h3><p>Press Calm it, cut the bridge, then start a seizure again. The storm should mostly stay on the right, though the left can still throw the odd wave of its own. Surgeons really do cut this bridge, the corpus callosum, for some people with severe epilepsy.</p></div></article><article class="item"><div><h3>Silence the source</h3><p>Start a seizure, choose Tap to silence, and tap the pink patch where it begins. The storm should die down to the odd wave. Removing the source is another real treatment for some people.</p></div></article><article class="item"><div><h3>Raise the long wires</h3><p>This swaps nearby connections for random distant ones. Sweeping waves need neighbours to talk to neighbours, so they break up.</p></div></article></div></div></div></section><section class="list" id="how"><div class="wrap two"><h2>What is real</h2><div><div class="tries"><article class="item"><div><h3>Real</h3><p>Each dot is a simulated nerve cell with its own changing voltage, using the <a href="https://doi.org/10.1109/TNN.2003.820440">Izhikevich model</a>. About 80% excite their neighbours, and the other 20%, shown in pink, are the brakes. Signals take time to travel. Nothing is pre-recorded, so every run follows from the settings you choose.</p></div></article><article class="item"><div><h3>Simplified</h3><p>A human cortex has roughly 16 billion neurons, so this is about one in two million. The wiring is made up, not mapped from a person, and the settings were tuned so the calm and seizure states both show clearly. Time runs about four times slower than life, and the light is softened to avoid fast flashing. If you have photosensitive epilepsy, it is still safest to skip this page.</p></div></article><article class="item"><div><h3>For learning only</h3><p>It is not medical advice, and it can't predict what would happen in a real person. Built with Claude.</p></div></article></div></div></div></section>
+</section><section class="list" id="try"><div class="wrap two"><h2>Things to try</h2><div><div class="tries"><article class="item"><div><h3>Start a seizure</h3><p>Press Seizure. This weakens the brakes and makes one patch on the right side overactive. Neurons that are normally held back start firing together, and surges sweep across both halves.</p></div></article><article class="item"><div><h3>Cut the bridge first</h3><p>Press Calm it, then Cut bridge, then Seizure again. The storm should mostly stay on the right, though the left can still throw the odd wave of its own. Surgeons really do cut this bridge, the corpus callosum, for some people with severe epilepsy.</p></div></article><article class="item"><div><h3>Silence the source</h3><p>Press Seizure, then Silence, then tap the pink patch where it begins. The storm should die down to the odd wave. Removing the source is another real treatment for some people.</p></div></article><article class="item"><div><h3>Raise the long wires</h3><p>This swaps nearby connections for random distant ones. Sweeping waves need neighbours to talk to neighbours, so they break up.</p></div></article></div></div></div></section><section class="list" id="how"><div class="wrap two"><h2>What is real</h2><div><div class="tries"><article class="item"><div><h3>Real</h3><p>Each dot is a simulated nerve cell with its own changing voltage, using the <a href="https://doi.org/10.1109/TNN.2003.820440">Izhikevich model</a>. About 80% excite their neighbours, and the other 20%, shown in pink, are the brakes. Signals take time to travel. Nothing is pre-recorded, so every run follows from the settings you choose.</p></div></article><article class="item"><div><h3>Simplified</h3><p>A human cortex has roughly 16 billion neurons, so this is about one in two million. The wiring is made up, not mapped from a person, and the settings were tuned so the calm and seizure states both show clearly. Time runs about four times slower than life, and the light is softened to avoid fast flashing. If you have photosensitive epilepsy, it is still safest to skip this page.</p></div></article><article class="item"><div><h3>For learning only</h3><p>It is not medical advice, and it can't predict what would happen in a real person. Built with Claude.</p></div></article></div></div></div></section>
 </main>
 <footer>
   <div class="wrap">
@@ -48,7 +48,7 @@
     <p>© 2026 Jaydy Kim. <a href="https://github.com/JaydyK/JaydyK.github.io">Source code</a></p>
   </div>
 </footer>
-<script src="brain-data.js?v=3" defer></script>
-<script src="site.js?v=3" defer></script><script src="neurons.js?v=3" defer></script><script src="storm.js?v=3" defer></script>
+<script src="brain-data.js?v=4" defer></script>
+<script src="site.js?v=4" defer></script><script src="neurons.js?v=4" defer></script><script src="storm.js?v=4" defer></script>
 </body>
 </html>

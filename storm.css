@@ -26,7 +26,7 @@
 .tries .item{grid-template-columns:minmax(0,1fr)}
 @media (max-width:900px){
   .storm{grid-template:minmax(0,1fr) auto/minmax(0,1fr)}
-  .storm .title{top:88px}.storm h1{font-size:clamp(3rem,14vw,6rem)}.storm .hint{margin-top:10px;font-size:1rem;max-width:21rem}
-  .panel{border-left:0;border-top:1px solid var(--line);padding:12px var(--edge) 12px;gap:9px}
-  .lane div{height:34px}.keys button{min-height:44px;font-size:.92rem}
+  .storm{min-height:640px}.storm .title{top:86px}.storm h1{font-size:clamp(2.7rem,13vw,6rem)}.storm .hint{margin-top:8px;font-size:1rem;line-height:1.4;max-width:21rem;min-height:2.8em}
+  .panel{border-left:0;border-top:1px solid var(--line);padding:12px var(--edge) 12px;gap:8px}
+  .lane div{height:32px}.keys button{white-space:nowrap}
 }

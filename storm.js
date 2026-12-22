@@ -20,12 +20,13 @@
 
   // ---- drawing
   let draw = () => { };
-  const glow = new Float32Array(N), vg = new Float32Array(V * 3), dots = new Float32Array(N), cam = { a: 1.05, e: .16, d: 4.3, ta: null, z: 1 }, M = new Float32Array(16); let W = 1, HH = 1, dpr = 1;
+  const glow = new Float32Array(N), vg = new Float32Array(V * 3), dots = new Float32Array(N), cam = { a: 1.05, e: .16, d: 4.3, ta: null, z: 1 }, M = new Float32Array(16); let W = 1, HH = 1, dpr = 1, top0 = 0; // top0: where the words end, so the brain starts below them
   const camera = () => {
-    const asp = W / HH, f = 1 / Math.tan(.32), dist = cam.d * Math.max(1, 1.0 / asp) / cam.z, ca = Math.cos(cam.a), sa = Math.sin(cam.a), ce = Math.cos(cam.e), se = Math.sin(cam.e);
+    const asp = W / HH, f = 1 / Math.tan(.32), sc = Math.min((W - 28) / 2.14, (HH - top0 - 20) / 1.62) * (innerWidth < 901 ? 1 : .82), dist = f * HH / 2 / sc / cam.z, ca = Math.cos(cam.a), sa = Math.sin(cam.a), ce = Math.cos(cam.e), se = Math.sin(cam.e);
     const r = [ca, 0, -sa], u = [-sa * se, ce, -ca * se], b = [sa * ce, se, ca * ce], n = .3, fa = 14, A = (fa + n) / (n - fa), C = 2 * fa * n / (n - fa);
-    const lift = asp < 1 ? -.2 : -.07;
+    const lift = -top0 / HH;
     for (let i = 0; i < 3; i++) { M[i * 4] = r[i] * f / asp; M[i * 4 + 1] = u[i] * f; M[i * 4 + 2] = b[i] * A; M[i * 4 + 3] = -b[i] }
+    for (let i = 0; i < 3; i++) M[i * 4 + 1] += lift * M[i * 4 + 3];
     M[12] = 0; M[13] = lift * dist; M[14] = -dist * A + C; M[15] = dist; cam.b = b;
   };
   if (!gl) { $('err').hidden = false; $('err').textContent = 'This browser can’t draw the 3D brain. Try a newer version of Chrome or Safari.' }
@@ -50,7 +51,7 @@
 
   // ---- traces: smoothed firing in each half
   const T = 420, tr = [new Float32Array(T), new Float32Array(T)], cx = ['L', 'R'].map(i => $(i).querySelector('canvas')); let tp = 0, acc = [0, 0], ac = 0, sm = [0, 0], lv = [3, 3], state = ['', ''];
-  const size = () => { const r = $('view').getBoundingClientRect(); W = r.width; HH = r.height; dpr = Math.min(2, devicePixelRatio || 1); cv.width = W * dpr; cv.height = HH * dpr; for (const c of cx) { const q = c.parentNode.getBoundingClientRect(); c.width = q.width * dpr; c.height = q.height * dpr } };
+  const size = () => { const r = $('view').getBoundingClientRect(); W = r.width; HH = r.height; top0 = innerWidth < 901 ? $('hint').getBoundingClientRect().bottom - r.top + 4 : HH * .23; dpr = Math.min(2, devicePixelRatio || 1); cv.width = W * dpr; cv.height = HH * dpr; for (const c of cx) { const q = c.parentNode.getBoundingClientRect(); c.width = q.width * dpr; c.height = q.height * dpr } };
   new ResizeObserver(size).observe($('view')); size();
   const traces = () => cx.forEach((c, h) => { const g = c.getContext('2d'), w = c.width, y = c.height; g.clearRect(0, 0, w, y); g.beginPath(); for (let i = 0; i < T; i++) { const v = tr[h][(tp + i) % T], q = y - 2 * dpr - Math.sqrt(Math.min(v, 300) / 300) * (y - 4 * dpr); i ? g.lineTo(i / T * w, q) : g.moveTo(0, q) } g.strokeStyle = state[h] === 'Seizure' ? ink[1] : ink[0]; g.lineWidth = 1.6 * dpr; g.lineJoin = 'round'; g.stroke() });
   const label = () => ['L', 'R'].forEach((id, h) => { lv[h] += (sm[h] - lv[h]) * .08; const s = lv[h] > 9 ? 'Seizure' : lv[h] > 5 ? 'Rippling' : 'Calm'; if (s !== state[h]) { state[h] = s; $(id).querySelector('span').textContent = s; $(id).classList.toggle('hot', s === 'Seizure') } });
@@ -90,8 +91,8 @@
   let spot = H; { let m = 9; for (let i = H; i < N; i++) { const d = Math.hypot(S.P[i * 3] - .62, S.P[i * 3 + 1] + .2, S.P[i * 3 + 2]); if (d < m) { m = d; spot = i } } }
   $('brake').oninput = e => setB(e.target.value);
   $('long').oninput = e => { S.p.long = +e.target.value; e.target.nextElementSibling.value = Math.round(e.target.value * 100) + '%' };
-  $('go').onclick = () => { setB(.25); S.focus(S.P[spot * 3], S.P[spot * 3 + 1], S.P[spot * 3 + 2], .17); spin = false; cam.ta = Math.PI / 2 - .25; play(true); hint(S.p.bridge ? 'One overactive patch on the right is setting off its neighbours. It’s tinted pink.' : 'Same bad patch, but the bridge is cut. Watch the left half.') };
-  $('calm').onclick = () => { S.focus(0, 0, 0, 0); setB(1); S.on.fill(1); spin = !still; play(true); hint('Brakes back to normal. The storm should die down.') };
+  $('go').onclick = () => { setB(.25); S.focus(S.P[spot * 3], S.P[spot * 3 + 1], S.P[spot * 3 + 2], .17); spin = false; cam.ta = Math.PI / 2 - .25; play(true); hint(S.p.bridge ? 'The pink patch on the right is setting off its neighbours.' : 'Same bad patch, but the bridge is cut. Watch the left half.') };
+  $('calm').onclick = () => { S.focus(0, 0, 0, 0); setB(1); S.on.fill(1); spin = !still; play(true); hint('Brakes back to normal. It should die down.') };
   $('cut').onclick = () => { S.p.bridge = !S.p.bridge; press('cut', !S.p.bridge); hint(S.p.bridge ? 'The two halves can talk again.' : 'The two halves can’t talk to each other now.') };
   const play = v => { run = v; $('pause').textContent = v ? 'Pause' : 'Play' }; $('pause').onclick = () => play(!run);
   for (const m of ['spark', 'mute']) $(m).onclick = () => { mode = m; press('spark', m === 'spark'); press('mute', m === 'mute'); hint(m === 'spark' ? 'Tap the brain to make a patch fire.' : 'Tap the brain to switch a patch off.') };
